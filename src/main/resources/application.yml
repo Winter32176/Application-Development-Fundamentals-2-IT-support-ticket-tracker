@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: it-support-ticket-tracker
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ticket_tracker}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.tickettracker: INFO
